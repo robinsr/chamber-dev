@@ -1,0 +1,10 @@
+# Generated at runtime in a target repo; only the documented structure is
+# tracked here in the template. install.sh appends these same entries to the
+# target repo's .gitignore (prefixed with .chamber/).
+runtime/inbox/*
+runtime/ledgers/*
+runtime/digests/*
+runtime/state/*
+worktrees/*
+!runtime/*/.gitkeep
+!worktrees/.gitkeep

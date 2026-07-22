@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+#
+# post-commit — thin shim installed into <target>/.git/hooks/.
+# Calls (or queues) convene.sh for the new commit. Keep this file dumb:
+# all real logic lives in bin/convene.sh so the hook never needs reinstalling
+# when behavior changes.
+
+# Placeholder — install.sh will rewrite the path for the target repo.
+# exec "$(git rev-parse --show-toplevel)/.chamber/bin/convene.sh" "$(git rev-parse HEAD)" &
+
+exit 0

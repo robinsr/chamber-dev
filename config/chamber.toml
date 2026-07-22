@@ -1,0 +1,36 @@
+# chamber.toml — rep roster, scope globs, trigger + concurrency settings.
+#
+# Scope globs live HERE, not in charters. Charters stay pure prose; the
+# orchestrator injects globs + diff at invocation time, and can skip a rep
+# entirely when the diff doesn't touch its owned-or-watched paths.
+
+[chamber]
+trigger = "post-commit"      # post-commit | cron | manual
+max_concurrent_reps = 4      # cap the roster: ~4 opinionated reps with clear
+                             # territory beats 10 overlapping ones
+
+[chairperson]
+charter = "charters/chairperson.md"
+
+# --- Roster ------------------------------------------------------------
+# owns:    territory the rep advocates for
+# watches: territory whose changes affect the rep's domain
+# Globs below are placeholders — customize per target repo at install time.
+
+[[reps]]
+name = "frontend"
+charter = "charters/frontend.md"
+owns = ["src/ui/**", "src/components/**"]
+watches = ["src/api/routes/**", "src/api/schemas/**"]
+
+[[reps]]
+name = "backend"
+charter = "charters/backend.md"
+owns = ["src/api/**", "src/models/**"]
+watches = ["src/ui/**", "src/workers/**"]
+
+[[reps]]
+name = "execution"
+charter = "charters/execution.md"
+owns = ["src/workers/**", "src/tasks/**"]
+watches = ["src/api/**"]
